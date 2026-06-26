@@ -1,0 +1,91 @@
+/* Dialog component styles for the Todo app */
+/* --------------------------------------------------------------- */
+/* Base dialog styling */
+.todo-dialog {
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 420px;
+  background: var(--color-dialog-bg, rgba(255, 255, 255, 0.96));
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.12));
+  font-family: var(--font-family);
+  color: var(--color-text-main);
+  animation: dialogFadeIn 0.2s ease-out;
+}
+
+/* Title styling */
+.todo-dialog__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-text-main);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .todo-dialog {
+    background: var(--color-dialog-bg, rgba(30, 30, 30, 0.96));
+    color: var(--color-text-light);
+  }
+  .todo-dialog__title {
+    color: var(--color-text-light);
+  }
+}
+
+/* Backdrop overlay */
+.todo-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Dialog form layout */
+.todo-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Button container */
+.todo-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Ensure dialog buttons inherit button styles */
+.todo-dialog__actions .todo-form__button {
+  min-width: 80px;
+  transition: background-color var(--transition-normal), transform 0.1s ease;
+}
+
+.todo-dialog__actions .todo-form__button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.todo-dialog__actions .todo-form__button:active {
+  transform: scale(0.95);
+}
+
+/* Input inside dialog – reuse existing input styles */
+.todo-dialog__form input.todo-form__input {
+  width: 100%;
+}
+
+/* Ensure dialog input matches app input style */
+.todo-dialog__form .todo-form__input {
+  /* Inherit main input styling; no explicit height */
+}
+
+/* Add padding to dialog buttons for better spacing */
+.todo-dialog__actions .todo-form__button {
+  padding: 0.5rem 1rem;
+  min-width: auto;
+  height: auto;
+}
+
+/* Fade‑in animation for dialogs */
+@keyframes dialogFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

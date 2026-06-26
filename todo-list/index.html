@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO APP</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="l-app-container">
+      <main class="todo-app">
+        <h1 class="todo-app__title">TODO APP</h1>
+
+        <form class="todo-form" id="todo-form">
+          <input
+            type="text"
+            class="todo-form__input"
+            aria-label="Nova tarefa"
+            id="todo-input"
+            name="todo-input"
+          />
+          <button
+            type="submit"
+            class="todo-form__button"
+            aria-label="Adicionar tarefa"
+          >
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </form>
+
+        <p id="error-message" class="error-message" aria-live="assertive"></p>
+
+        <section class="todo-app__section">
+          <h2 class="todo-app__section-title">Pendente</h2>
+          <ul class="todo-app__list" id="pending-list"></ul>
+        </section>
+
+        <section class="todo-app__section">
+          <h2 class="todo-app__section-title">Concluído</h2>
+          <ul class="todo-app__list" id="completed-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Edit Task Dialog -->
+    <dialog id="edit-dialog" class="todo-dialog">
+      <form method="dialog" class="todo-dialog__form">
+        <h2 class="todo-dialog__title">Editar tarefa</h2>
+        <input
+          type="text"
+          id="edit-input"
+          class="todo-form__input"
+          aria-label="Editar tarefa"
+        />
+        <div class="todo-dialog__actions">
+          <button type="button" id="cancel-edit-btn" class="todo-form__button">
+            Cancelar
+          </button>
+          <button type="submit" id="update-btn" class="todo-form__button">
+            Atualizar
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <!-- Confirm Dialog -->
+    <dialog id="confirm-dialog" class="todo-dialog">
+      <h2 class="todo-dialog__title">Confirmar</h2>
+      <p id="confirm-message"></p>
+      <div class="todo-dialog__actions">
+        <button type="button" id="confirm-cancel" class="todo-form__button">
+          Cancelar
+        </button>
+        <button type="button" id="confirm-ok" class="todo-form__button">
+          Ok
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

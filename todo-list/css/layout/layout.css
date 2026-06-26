@@ -1,0 +1,25 @@
+/* ==========================================================================
+   3. LAYOUT RULES
+   ========================================================================== */
+.l-app-container {
+  width: 100%;
+  max-width: 400px;
+  height: 820px;
+  background-color: var(--color-bg-app);
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar for the app container if content overflows */
+.l-app-container::-webkit-scrollbar {
+  width: 6px;
+}
+.l-app-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.l-app-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
