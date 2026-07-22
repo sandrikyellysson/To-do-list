@@ -1,0 +1,10 @@
+/* ==========================================================================
+   5. STATE RULES
+   ========================================================================== */
+
+/* State when a todo item is completed */
+.todo-item.is-completed {
+  opacity: 0.6;
+  color: #777;
+  text-decoration: line-through;
+}

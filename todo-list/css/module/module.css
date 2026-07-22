@@ -1,0 +1,175 @@
+@import "./dialog.css";
+/* ==========================================================================
+   4. MODULE RULES (BEM)
+   ========================================================================== */
+
+/* --- Todo App Block --- */
+.todo-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.todo-app__title {
+  font-size: var(--font-size-title);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.todo-app__section {
+  margin-top: 32px;
+}
+
+/* The completed section has a slightly larger gap to match the screenshot */
+.todo-app__section + .todo-app__section {
+  margin-top: 40px;
+}
+
+.todo-app__section-title {
+  font-size: var(--font-size-heading);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.todo-app__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* --- Todo Form Block --- */
+.todo-form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.todo-form__input {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-input-bg);
+  padding: 8px 16px;
+  font-size: var(--font-size-text);
+  color: var(--color-text-main);
+  outline: none;
+  transition: border-color var(--transition-normal);
+}
+
+.todo-form__input:focus {
+  border-color: var(--color-input-focus);
+}
+
+.todo-form__button {
+  padding: 8px 12px;
+  min-height: 44px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--border-radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: background-color var(--transition-normal), transform 0.1s ease;
+}
+
+.todo-form__button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.todo-form__button:active {
+  transform: scale(0.96);
+}
+
+
+/* --- Todo Item Block --- */
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.todo-item__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-checkbox-border);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-checkbox-bg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.todo-item__checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Checked custom checkbox state */
+.todo-item__checkbox:checked {
+  background-color: var(--color-checkbox-checked-bg);
+  border-color: var(--color-checkbox-checked-bg);
+}
+
+.todo-item__checkbox:checked::after {
+  content: "\f00c"; /* Font Awesome solid check */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #ffffff;
+  font-size: 11px;
+  position: absolute;
+}
+
+.todo-item__text {
+  flex: 1;
+  font-size: var(--font-size-text);
+  font-weight: 700; /* Identical bold text as shown in image */
+  color: var(--color-text-main);
+  line-height: 1.4;
+  word-break: break-word;
+  padding-left: 4px;
+}
+
+.todo-item__actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.todo-item__action-btn {
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  min-width: 24px;
+  min-height: 24px;
+  transition: transform 0.1s ease, opacity var(--transition-normal);
+}
+
+.todo-item__action-btn:hover {
+  opacity: 0.8;
+}
+
+.todo-item__action-btn:active {
+  transform: scale(0.9);
+}
+
+.todo-item__action-btn--edit {
+  color: var(--color-icon-edit);
+}
+
+.todo-item__action-btn--delete {
+  color: var(--color-icon-delete);
+}
