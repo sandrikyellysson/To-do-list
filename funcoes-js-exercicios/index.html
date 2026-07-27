@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercícios de Funções em JavaScript - Do Básico ao Avançado</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: #e0e0e0;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      header h1 {
+        font-size: 2.2em;
+        background: linear-gradient(90deg, #00d2ff, #7b2ff7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        color: #aaa;
+        font-size: 1.1em;
+      }
+
+      .nivel {
+        margin-bottom: 40px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .nivel-header {
+        padding: 20px 24px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+        transition: background 0.3s;
+      }
+
+      .nivel-header:hover {
+        filter: brightness(1.2);
+      }
+
+      .nivel-header h2 {
+        font-size: 1.4em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nivel-header .badge {
+        font-size: 0.6em;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .badge-basico {
+        background: #00c853;
+        color: #000;
+      }
+      .badge-intermediario {
+        background: #ffd600;
+        color: #000;
+      }
+      .badge-avancado {
+        background: #ff1744;
+        color: #fff;
+      }
+
+      .nivel-body {
+        padding: 0 24px 24px;
+      }
+
+      .conceito {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 4px solid #7b2ff7;
+      }
+
+      .conceito h3 {
+        color: #00d2ff;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+
+      .conceito p {
+        line-height: 1.7;
+        margin-bottom: 12px;
+        color: #ccc;
+      }
+
+      .codigo {
+        background: #1a1a2e;
+        border-radius: 8px;
+        padding: 16px;
+        overflow-x: auto;
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 0.9em;
+        line-height: 1.6;
+        margin: 10px 0;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .codigo .comment {
+        color: #6a9955;
+      }
+      .codigo .keyword {
+        color: #569cd6;
+      }
+      .codigo .string {
+        color: #ce9178;
+      }
+      .codigo .function {
+        color: #dcdcaa;
+      }
+      .codigo .number {
+        color: #b5cea8;
+      }
+      .codigo .variable {
+        color: #9cdcfe;
+      }
+
+      .exercicio {
+        background: rgba(123, 47, 247, 0.08);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(123, 47, 247, 0.2);
+      }
+
+      .exercicio h4 {
+        color: #ffd600;
+        margin-bottom: 8px;
+        font-size: 1em;
+      }
+
+      .exercicio .desc {
+        color: #bbb;
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+
+      .exercicio .dica {
+        background: rgba(0, 210, 255, 0.1);
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 0.9em;
+        color: #00d2ff;
+        margin-top: 8px;
+        border-left: 3px solid #00d2ff;
+      }
+
+      .btn-mostrar {
+        background: transparent;
+        border: 1px solid #7b2ff7;
+        color: #7b2ff7;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85em;
+        transition: all 0.3s;
+        margin-top: 10px;
+      }
+
+      .btn-mostrar:hover {
+        background: #7b2ff7;
+        color: #fff;
+      }
+
+      .solucao {
+        display: none;
+        margin-top: 12px;
+      }
+
+      .solucao.mostrar {
+        display: block;
+      }
+
+      .seta {
+        transition: transform 0.3s;
+        font-size: 1.2em;
+      }
+
+      .seta.aberta {
+        transform: rotate(180deg);
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 24px 0;
+      }
+
+      .console-output {
+        background: #0d0d1a;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-family: "Consolas", monospace;
+        font-size: 0.85em;
+        color: #00ff88;
+        margin: 8px 0;
+        border: 1px solid rgba(0, 255, 136, 0.15);
+      }
+
+      .console-output::before {
+        content: "► ";
+      }
+
+      .navegacao-rapida {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+
+      .navegacao-rapida a {
+        color: #aaa;
+        text-decoration: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s;
+        font-size: 0.9em;
+      }
+
+      .navegacao-rapida a:hover {
+        background: rgba(123, 47, 247, 0.2);
+        border-color: #7b2ff7;
+        color: #fff;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.5em;
+        }
+        .nivel-body {
+          padding: 0 16px 16px;
+        }
+        .codigo {
+          font-size: 0.8em;
+        }
+      }
+
+      .tabela-conteudo {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .tabela-conteudo h3 {
+        color: #aaa;
+        margin-bottom: 12px;
+        font-size: 0.95em;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .tabela-conteudo ol {
+        list-style-position: inside;
+        columns: 2;
+        column-gap: 30px;
+      }
+
+      .tabela-conteudo ol li {
+        padding: 4px 0;
+        color: #999;
+        font-size: 0.9em;
+        break-inside: avoid;
+      }
+
+      .tabela-conteudo ol li a {
+        color: #999;
+        text-decoration: none;
+      }
+
+      .tabela-conteudo ol li a:hover {
+        color: #00d2ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🚀 Funções em JavaScript</h1>
+        <p>
+          Do Básico ao Avançado — Exercícios práticos com explicações e soluções
+        </p>
+      </header>
+
+      <div class="navegacao-rapida">
+        <a href="#basico">🌱 Básico</a>
+        <a href="#intermediario">🔥 Intermediário</a>
+        <a href="#avancado">💎 Avançado</a>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- NÍVEL BÁSICO                                                  -->
+      <!-- ============================================================ -->
+      <section id="basico" class="nivel">
+        <div class="nivel-header" style="background: rgba(0, 200, 83, 0.08)">
+          <h2>
+            🌱 Nível Básico
+            <span class="badge badge-basico">Iniciante</span>
+          </h2>
+          <span class="seta">▼</span>
+        </div>
+        <div class="nivel-body">
+          <!-- Conceito 1 -->
+          <div class="conceito">
+            <h3>📖 O que é uma função?</h3>
+            <p>
+              Uma função é um bloco de código reutilizável que executa uma
+              tarefa específica. Assim como uma máquina que recebe ingredientes
+              (parâmetros) e produz um bolo (retorno), uma função recebe dados,
+              processa e devolve um resultado.
+            </p>
+          </div>
+
+          <!-- Conceito 2 -->
+          <div class="conceito">
+            <h3>📖 Declaração de Função (Function Declaration)</h3>
+            <p>
+              A forma mais tradicional de criar funções. Elas são "içadas"
+              (hoisted), ou seja, podem ser chamadas antes mesmo de serem
+              declaradas no código.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">saudacao</span>(nome) {
+              <span class="keyword">return</span>
+              <span class="string"
+                >`Olá, <span class="variable">${nome}</span>!`</span
+              >; }
+
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">saudacao</span>(<span class="string"
+                >"Maria"</span
+              >));
+              <span class="comment">// Saída: Olá, Maria!</span>
+            </div>
+          </div>
+
+          <!-- Conceito 3 -->
+          <div class="conceito">
+            <h3>📖 Parâmetros e Retorno</h3>
+            <p>
+              Funções podem receber parâmetros (entradas) e retornar valores
+              (saídas). O <code>return</code> encerra a execução e devolve um
+              valor. Sem ele, a função retorna <code>undefined</code>.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">somar</span>(a, b) {
+              <span class="comment">// 'a' e 'b' são parâmetros</span>
+              <span class="keyword">return</span> a + b;
+              <span class="comment">// retorna a soma</span>
+              }
+
+              <span class="variable">let</span> resultado =
+              <span class="function">somar</span>(<span class="number">5</span>,
+              <span class="number">3</span>);
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(resultado); <span class="comment">// 8</span>
+            </div>
+          </div>
+
+          <!-- Conceito 4 -->
+          <div class="conceito">
+            <h3>📖 Expressão de Função (Function Expression)</h3>
+            <p>
+              Funções podem ser atribuídas a variáveis. Diferente da declaração,
+              expressões de função <strong>não</strong> sofrem hoisting — você
+              só pode chamá-las após a definição.
+            </p>
+            <div class="codigo">
+              <span class="keyword">const</span>
+              <span class="function">dobrar</span> =
+              <span class="keyword">function</span>(numero) {
+              <span class="keyword">return</span> numero *
+              <span class="number">2</span>; };
+
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">dobrar</span>(<span class="number"
+                >4</span
+              >)); <span class="comment">// 8</span>
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- EXERCÍCIOS BÁSICOS -->
+          <h3 style="color: #00c853; margin-bottom: 16px">
+            🧪 Exercícios Básicos
+          </h3>
+
+          <!-- Exercício 1 -->
+          <div class="exercicio">
+            <h4>Exercício 1: Calculadora de IMC</h4>
+            <p class="desc">
+              Crie uma função <code>calcularIMC(peso, altura)</code> que recebe
+              o peso (kg) e altura (m) e retorna o IMC. Fórmula:
+              <code>peso / (altura * altura)</code>.
+            </p>
+            <div class="dica">
+              💡 Dica: Use <code>return</code> para devolver o resultado
+              calculado.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol1')">
+              👁️ Ver solução
+            </button>
+            <div id="sol1" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">calcularIMC</span>(peso, altura) {
+                <span class="keyword">return</span> peso / (altura * altura); }
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">calcularIMC</span>(<span class="number"
+                  >70</span
+                >, <span class="number">1.75</span>));
+                <span class="comment">// 22.86</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 2 -->
+          <div class="exercicio">
+            <h4>Exercício 2: Par ou Ímpar</h4>
+            <p class="desc">
+              Crie uma função <code>parOuImpar(numero)</code> que retorna
+              <code>"Par"</code> se o número for par, ou
+              <code>"Ímpar"</code> caso contrário.
+            </p>
+            <div class="dica">
+              💡 Dica: Use o operador <code>%</code> (módulo) para verificar o
+              resto da divisão.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol2')">
+              👁️ Ver solução
+            </button>
+            <div id="sol2" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">parOuImpar</span>(numero) {
+                <span class="keyword">if</span> (numero %
+                <span class="number">2</span> === <span class="number">0</span>)
+                { <span class="keyword">return</span>
+                <span class="string">"Par"</span>; }
+                <span class="keyword">else</span> {
+                <span class="keyword">return</span>
+                <span class="string">"Ímpar"</span>; } }
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">parOuImpar</span>(<span class="number"
+                  >7</span
+                >)); <span class="comment">// Ímpar</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">parOuImpar</span>(<span class="number"
+                  >10</span
+                >)); <span class="comment">// Par</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 3 -->
+          <div class="exercicio">
+            <h4>Exercício 3: Contagem Regressiva</h4>
+            <p class="desc">
+              Crie uma função <code>contagemRegressiva(inicio)</code> que
+              imprime no console os números de <code>inicio</code> até 0, um por
+              linha.
+            </p>
+            <div class="dica">
+              💡 Dica: Use um loop <code>for</code> ou <code>while</code> dentro
+              da função.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol3')">
+              👁️ Ver solução
+            </button>
+            <div id="sol3" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">contagemRegressiva</span>(inicio) {
+                <span class="keyword">for</span> (<span class="variable"
+                  >let</span
+                >
+                i = inicio; i >= <span class="number">0</span>; i--) {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(i); } }
+
+                <span class="function">contagemRegressiva</span>(<span
+                  class="number"
+                  >5</span
+                >);
+                <span class="comment">// 5 4 3 2 1 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 4 -->
+          <div class="exercicio">
+            <h4>Exercício 4: Média Aritmética</h4>
+            <p class="desc">
+              Crie uma função <code>media(nota1, nota2, nota3)</code> que
+              calcula e retorna a média de três notas.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol4')">
+              👁️ Ver solução
+            </button>
+            <div id="sol4" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">media</span>(nota1, nota2, nota3) {
+                <span class="keyword">return</span> (nota1 + nota2 + nota3) /
+                <span class="number">3</span>; }
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">media</span>(<span class="number"
+                  >8</span
+                >, <span class="number">9.5</span>,
+                <span class="number">7</span>));
+                <span class="comment">// 8.17</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 5 -->
+          <div class="exercicio">
+            <h4>Exercício 5: Tabuada</h4>
+            <p class="desc">
+              Crie uma função <code>tabuada(numero)</code> que imprime a tabuada
+              do 1 ao 10 para o número informado.
+            </p>
+            <div class="dica">
+              💡 Dica: Use template strings <code>`${variavel}`</code> para
+              formatar a saída.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol5')">
+              👁️ Ver solução
+            </button>
+            <div id="sol5" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">tabuada</span>(numero) {
+                <span class="keyword">for</span> (<span class="variable"
+                  >let</span
+                >
+                i = <span class="number">1</span>; i <=
+                <span class="number">10</span>; i++) {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`<span class="variable">${numero}</span> x
+                  <span class="variable">${i}</span> =
+                  <span class="variable">${numero * i}</span>`</span
+                >); } }
+
+                <span class="function">tabuada</span>(<span class="number"
+                  >7</span
+                >);
+                <span class="comment">// 7 x 1 = 7</span>
+                <span class="comment">// 7 x 2 = 14</span>
+                <span class="comment">// ...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- NÍVEL INTERMEDIÁRIO                                          -->
+      <!-- ============================================================ -->
+      <section id="intermediario" class="nivel">
+        <div class="nivel-header" style="background: rgba(255, 214, 0, 0.08)">
+          <h2>
+            🔥 Nível Intermediário
+            <span class="badge badge-intermediario">Intermediário</span>
+          </h2>
+          <span class="seta">▼</span>
+        </div>
+        <div class="nivel-body">
+          <!-- Conceito 1 -->
+          <div class="conceito">
+            <h3>📖 Arrow Functions (Funções Seta)</h3>
+            <p>
+              Sintaxe moderna e concisa para criar funções. Não possuem seu
+              próprio
+              <code>this</code> nem o objeto <code>arguments</code>. São muito
+              usadas em callbacks e programação funcional.
+            </p>
+            <div class="codigo">
+              <span class="comment">// Forma tradicional</span>
+              <span class="keyword">const</span>
+              <span class="function">quadrado</span> =
+              <span class="keyword">function</span>(n) {
+              <span class="keyword">return</span> n * n; };
+
+              <span class="comment">// Arrow function (mesma função)</span>
+              <span class="keyword">const</span>
+              <span class="function">quadrado</span> = (n) => n * n;
+
+              <span class="comment">// Com mais de um parâmetro</span>
+              <span class="keyword">const</span>
+              <span class="function">soma</span> = (a, b) => a + b;
+
+              <span class="comment">// Com corpo de múltiplas linhas</span>
+              <span class="keyword">const</span>
+              <span class="function">saudacao</span> = (nome) => {
+              <span class="keyword">const</span> mensagem =
+              <span class="string"
+                >`Olá, <span class="variable">${nome}</span>!`</span
+              >; <span class="keyword">return</span> mensagem; };
+            </div>
+          </div>
+
+          <!-- Conceito 2 -->
+          <div class="conceito">
+            <h3>📖 Escopo e Closure</h3>
+            <p>
+              Uma <strong>closure</strong> é a capacidade de uma função
+              "lembrar" do escopo onde foi criada, mesmo depois que esse escopo
+              já foi executado. É um dos conceitos mais poderosos do JavaScript.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">criarContador</span>() {
+              <span class="variable">let</span> contador =
+              <span class="number">0</span>;
+              <span class="comment">// variável "presa" no closure</span>
+
+              <span class="keyword">return</span>
+              <span class="keyword">function</span>() { contador++;
+              <span class="keyword">return</span> contador; }; }
+
+              <span class="keyword">const</span> meuContador =
+              <span class="function">criarContador</span>();
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">meuContador</span>());
+              <span class="comment">// 1</span>
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">meuContador</span>());
+              <span class="comment">// 2</span>
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">meuContador</span>());
+              <span class="comment">// 3</span>
+            </div>
+          </div>
+
+          <!-- Conceito 3 -->
+          <div class="conceito">
+            <h3>📖 Callbacks</h3>
+            <p>
+              Callback é uma função passada como argumento para outra função,
+              para ser executada depois (geralmente após uma operação assíncrona
+              ou quando um evento ocorre).
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">processarArray</span>(arr, callback) {
+              <span class="keyword">for</span> (<span class="variable"
+                >let</span
+              >
+              i = <span class="number">0</span>; i < arr.length; i++) {
+              <span class="function">callback</span>(arr[i]); } }
+
+              <span class="function">processarArray</span>([<span class="number"
+                >1</span
+              >, <span class="number">2</span>, <span class="number">3</span>],
+              (item) => { <span class="variable">console</span>.<span
+                class="function"
+                >log</span
+              >(item * <span class="number">2</span>); });
+              <span class="comment">// 2 4 6</span>
+            </div>
+          </div>
+
+          <!-- Conceito 4 -->
+          <div class="conceito">
+            <h3>📖 Higher-Order Functions (HOF)</h3>
+            <p>
+              Funções que recebem outras funções como argumento
+              <strong>ou</strong> retornam funções. Array methods como
+              <code>map</code>, <code>filter</code> e <code>reduce</code> são
+              exemplos clássicos.
+            </p>
+            <div class="codigo">
+              <span class="keyword">const</span> numeros = [<span class="number"
+                >1</span
+              >, <span class="number">2</span>, <span class="number">3</span>,
+              <span class="number">4</span>, <span class="number">5</span>];
+
+              <span class="keyword">const</span> dobrados = numeros.<span
+                class="function"
+                >map</span
+              >(n => n * <span class="number">2</span>);
+              <span class="comment">// [2, 4, 6, 8, 10]</span>
+
+              <span class="keyword">const</span> pares = numeros.<span
+                class="function"
+                >filter</span
+              >(n => n % <span class="number">2</span> ===
+              <span class="number">0</span>);
+              <span class="comment">// [2, 4]</span>
+
+              <span class="keyword">const</span> soma = numeros.<span
+                class="function"
+                >reduce</span
+              >((acc, n) => acc + n, <span class="number">0</span>);
+              <span class="comment">// 15</span>
+            </div>
+          </div>
+
+          <!-- Conceito 5 -->
+          <div class="conceito">
+            <h3>📖 Recursão</h3>
+            <p>
+              Uma função é <strong>recursiva</strong> quando chama a si mesma.
+              Toda recursão precisa de um <strong>caso base</strong> (condição
+              de parada) para não entrar em loop infinito.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">fatorial</span>(n) {
+              <span class="comment">// Caso base</span>
+              <span class="keyword">if</span> (n ===
+              <span class="number">0</span> || n ===
+              <span class="number">1</span>) {
+              <span class="keyword">return</span> <span class="number">1</span>;
+              }
+              <span class="comment">// Passo recursivo</span>
+              <span class="keyword">return</span> n *
+              <span class="function">fatorial</span>(n -
+              <span class="number">1</span>); }
+
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">fatorial</span>(<span class="number"
+                >5</span
+              >)); <span class="comment">// 120 (5*4*3*2*1)</span>
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- EXERCÍCIOS INTERMEDIÁRIOS -->
+          <h3 style="color: #ffd600; margin-bottom: 16px">
+            🧪 Exercícios Intermediários
+          </h3>
+
+          <!-- Exercício 6 -->
+          <div class="exercicio">
+            <h4>Exercício 6: Arrow Function - Filtro de Pares</h4>
+            <p class="desc">
+              Use arrow functions e o método <code>filter</code> para criar uma
+              função <code>filtrarPares(numeros)</code> que recebe um array e
+              retorna apenas os números pares.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol6')">
+              👁️ Ver solução
+            </button>
+            <div id="sol6" class="solucao">
+              <div class="codigo">
+                <span class="keyword">const</span>
+                <span class="function">filtrarPares</span> = (numeros) =>
+                numeros.<span class="function">filter</span>(n => n %
+                <span class="number">2</span> ===
+                <span class="number">0</span>);
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">filtrarPares</span>([<span
+                  class="number"
+                  >1</span
+                >, <span class="number">2</span>, <span class="number">3</span>,
+                <span class="number">4</span>, <span class="number">5</span>,
+                <span class="number">6</span>]));
+                <span class="comment">// [2, 4, 6]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 7 -->
+          <div class="exercicio">
+            <h4>Exercício 7: Closure - Gerador de Saudações</h4>
+            <p class="desc">
+              Crie uma função <code>criarSaudacao(saudacao)</code> que retorna
+              uma nova função. A função retornada deve receber um nome e
+              imprimir <code>"[saudação], [nome]!"</code>.
+            </p>
+            <div class="dica">
+              💡 Dica: A função interna "lembra" do parâmetro
+              <code>saudacao</code> (closure).
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol7')">
+              👁️ Ver solução
+            </button>
+            <div id="sol7" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">criarSaudacao</span>(saudacao) {
+                <span class="keyword">return</span>
+                <span class="keyword">function</span>(nome) {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`<span class="variable">${saudacao}</span>,
+                  <span class="variable">${nome}</span>!`</span
+                >); }; }
+
+                <span class="keyword">const</span> digaOla =
+                <span class="function">criarSaudacao</span>(<span class="string"
+                  >"Olá"</span
+                >); <span class="keyword">const</span> digaTchau =
+                <span class="function">criarSaudacao</span>(<span class="string"
+                  >"Tchau"</span
+                >);
+
+                <span class="function">digaOla</span>(<span class="string"
+                  >"Ana"</span
+                >); <span class="comment">// Olá, Ana!</span>
+                <span class="function">digaTchau</span>(<span class="string"
+                  >"João"</span
+                >); <span class="comment">// Tchau, João!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 8 -->
+          <div class="exercicio">
+            <h4>Exercício 8: Callback - Temporizador</h4>
+            <p class="desc">
+              Crie uma função <code>executarApos(ms, callback)</code> que
+              executa o <code>callback</code> após <code>ms</code> milissegundos
+              usando <code>setTimeout</code>.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol8')">
+              👁️ Ver solução
+            </button>
+            <div id="sol8" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">executarApos</span>(ms, callback) {
+                <span class="function">setTimeout</span>(callback, ms);
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`⏳ Aguardando
+                  <span class="variable">${ms}</span>ms...`</span
+                >); }
+
+                <span class="function">executarApos</span>(<span class="number"
+                  >2000</span
+                >, () => { <span class="variable">console</span>.<span
+                  class="function"
+                  >log</span
+                >(<span class="string">"✅ 2 segundos se passaram!"</span>); });
+                <span class="comment">// ⏳ Aguardando 2000ms...</span>
+                <span class="comment"
+                  >// (após 2s) ✅ 2 segundos se passaram!</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 9 -->
+          <div class="exercicio">
+            <h4>Exercício 9: HOF - Map para Converter Temperaturas</h4>
+            <p class="desc">
+              Use <code>map</code> para criar uma função
+              <code>celsiusParaFahrenheit(temperaturas)</code> que converte um
+              array de temperaturas em Celsius para Fahrenheit. Fórmula:
+              <code>F = C * 9/5 + 32</code>.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol9')">
+              👁️ Ver solução
+            </button>
+            <div id="sol9" class="solucao">
+              <div class="codigo">
+                <span class="keyword">const</span>
+                <span class="function">celsiusParaFahrenheit</span> =
+                (temperaturas) => temperaturas.<span class="function">map</span
+                >(c => (c * <span class="number">9</span>/<span class="number"
+                  >5</span
+                >) + <span class="number">32</span>);
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">celsiusParaFahrenheit</span>([<span
+                  class="number"
+                  >0</span
+                >, <span class="number">25</span>,
+                <span class="number">100</span>]));
+                <span class="comment">// [32, 77, 212]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 10 -->
+          <div class="exercicio">
+            <h4>Exercício 10: Recursão - Fibonacci</h4>
+            <p class="desc">
+              Crie uma função recursiva <code>fibonacci(n)</code> que retorna o
+              n-ésimo número da sequência de Fibonacci. Sequência: 0, 1, 1, 2,
+              3, 5, 8, 13...
+            </p>
+            <div class="dica">
+              💡 Dica: Caso base: fibonacci(0) = 0, fibonacci(1) = 1.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol10')">
+              👁️ Ver solução
+            </button>
+            <div id="sol10" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">fibonacci</span>(n) {
+                <span class="keyword">if</span> (n ===
+                <span class="number">0</span>)
+                <span class="keyword">return</span>
+                <span class="number">0</span>;
+                <span class="keyword">if</span> (n ===
+                <span class="number">1</span>)
+                <span class="keyword">return</span>
+                <span class="number">1</span>;
+                <span class="keyword">return</span>
+                <span class="function">fibonacci</span>(n -
+                <span class="number">1</span>) +
+                <span class="function">fibonacci</span>(n -
+                <span class="number">2</span>); }
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">fibonacci</span>(<span class="number"
+                  >6</span
+                >)); <span class="comment">// 8</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">fibonacci</span>(<span class="number"
+                  >10</span
+                >)); <span class="comment">// 55</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 11 -->
+          <div class="exercicio">
+            <h4>Exercício 11: Reduce - Somatório Avançado</h4>
+            <p class="desc">
+              Crie uma função <code>somarTudo(...numeros)</code> usando o
+              parâmetro <code>rest</code> que soma todos os números passados
+              usando <code>reduce</code>.
+            </p>
+            <div class="dica">
+              💡 Dica: O operador <code>rest</code> (...) agrupa argumentos em
+              um array.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol11')">
+              👁️ Ver solução
+            </button>
+            <div id="sol11" class="solucao">
+              <div class="codigo">
+                <span class="keyword">const</span>
+                <span class="function">somarTudo</span> = (...numeros) =>
+                numeros.<span class="function">reduce</span>((total, n) => total
+                + n, <span class="number">0</span>);
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">somarTudo</span>(<span class="number"
+                  >1</span
+                >, <span class="number">2</span>, <span class="number">3</span>,
+                <span class="number">4</span>));
+                <span class="comment">// 10</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">somarTudo</span>(<span class="number"
+                  >10</span
+                >, <span class="number">20</span>,
+                <span class="number">30</span>));
+                <span class="comment">// 60</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 12 -->
+          <div class="exercicio">
+            <h4>Exercício 12: Callback - Pipeline de Processamento</h4>
+            <p class="desc">
+              Crie uma função
+              <code>processarPipeline(valor, ...funcoes)</code> que aplica cada
+              função recebida em sequência ao valor inicial, retornando o
+              resultado final.
+            </p>
+            <div class="dica">
+              💡 Dica: Use <code>reduce</code> para encadear as funções.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol12')">
+              👁️ Ver solução
+            </button>
+            <div id="sol12" class="solucao">
+              <div class="codigo">
+                <span class="keyword">const</span>
+                <span class="function">processarPipeline</span> = (valor,
+                ...funcoes) => funcoes.<span class="function">reduce</span
+                >((acc, fn) => <span class="function">fn</span>(acc), valor);
+
+                <span class="comment">// Funções de exemplo</span>
+                <span class="keyword">const</span> dobrar = x => x *
+                <span class="number">2</span>;
+                <span class="keyword">const</span> somarUm = x => x +
+                <span class="number">1</span>;
+                <span class="keyword">const</span> aoQuadrado = x => x * x;
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">processarPipeline</span>(<span
+                  class="number"
+                  >3</span
+                >, dobrar, somarUm, aoQuadrado));
+                <span class="comment"
+                  >// 3 -> 6 (dobrar) -> 7 (somarUm) -> 49 (aoQuadrado)</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- NÍVEL AVANÇADO                                                -->
+      <!-- ============================================================ -->
+      <section id="avancado" class="nivel">
+        <div class="nivel-header" style="background: rgba(255, 23, 68, 0.08)">
+          <h2>
+            💎 Nível Avançado
+            <span class="badge badge-avancado">Avançado</span>
+          </h2>
+          <span class="seta">▼</span>
+        </div>
+        <div class="nivel-body">
+          <!-- Conceito 1 -->
+          <div class="conceito">
+            <h3>📖 Currying</h3>
+            <p>
+              Currying transforma uma função que recebe múltiplos parâmetros em
+              uma sequência de funções que recebem um parâmetro cada. Isso
+              permite "pré-carregar" argumentos e criar funções mais
+              específicas.
+            </p>
+            <div class="codigo">
+              <span class="comment">// Função normal</span>
+              <span class="keyword">const</span>
+              <span class="function">soma</span> = (a, b, c) => a + b + c;
+
+              <span class="comment">// Versão com currying</span>
+              <span class="keyword">const</span>
+              <span class="function">somaCurried</span> = (a) => (b) => (c) => a
+              + b + c;
+
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">somaCurried</span>(<span class="number"
+                >1</span
+              >)(<span class="number">2</span>)(<span class="number">3</span>));
+              <span class="comment">// 6</span>
+
+              <span class="comment">// Pré-carregando argumentos</span>
+              <span class="keyword">const</span> somaCom1 =
+              <span class="function">somaCurried</span>(<span class="number"
+                >1</span
+              >); <span class="keyword">const</span> somaCom1e2 =
+              <span class="function">somaCom1</span>(<span class="number"
+                >2</span
+              >); <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">somaCom1e2</span>(<span class="number"
+                >5</span
+              >)); <span class="comment">// 8</span>
+            </div>
+          </div>
+
+          <!-- Conceito 2 -->
+          <div class="conceito">
+            <h3>📖 Funções Assíncronas (Async/Await)</h3>
+            <p>
+              <code>async/await</code> simplifica o trabalho com código
+              assíncrono. Uma função <code>async</code> sempre retorna uma
+              Promise. O <code>await</code>
+              pausa a execução até que a Promise seja resolvida.
+            </p>
+            <div class="codigo">
+              <span class="keyword">async function</span>
+              <span class="function">buscarDados</span>(id) {
+              <span class="keyword">try</span> {
+              <span class="keyword">const</span> resposta =
+              <span class="keyword">await</span>
+              <span class="function">fetch</span>(<span class="string"
+                >`https://api.exemplo.com/dados/<span class="variable"
+                  >${id}</span
+                >`</span
+              >); <span class="keyword">const</span> dados =
+              <span class="keyword">await</span> resposta.<span class="function"
+                >json</span
+              >(); <span class="keyword">return</span> dados; }
+              <span class="keyword">catch</span> (erro) {
+              <span class="variable">console</span>.<span class="function"
+                >error</span
+              >(<span class="string">"Erro:"</span>, erro); } }
+            </div>
+          </div>
+
+          <!-- Conceito 3 -->
+          <div class="conceito">
+            <h3>📖 Memoization (Memoização)</h3>
+            <p>
+              Técnica de otimização que armazena resultados de chamadas de
+              função em cache para evitar recálculos. Ideal para funções
+              computacionalmente caras com mesmas entradas.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">memoizar</span>(fn) {
+              <span class="keyword">const</span> cache =
+              <span class="keyword">new</span>
+              <span class="function">Map</span>();
+              <span class="keyword">return</span>
+              <span class="keyword">function</span>(...args) {
+              <span class="keyword">const</span> chave =
+              <span class="built_in">JSON</span>.<span class="function"
+                >stringify</span
+              >(args); <span class="keyword">if</span> (cache.<span
+                class="function"
+                >has</span
+              >(chave)) { <span class="keyword">return</span> cache.<span
+                class="function"
+                >get</span
+              >(chave); } <span class="keyword">const</span> resultado =
+              <span class="function">fn</span>(...args); cache.<span
+                class="function"
+                >set</span
+              >(chave, resultado);
+              <span class="keyword">return</span> resultado; }; }
+
+              <span class="keyword">const</span> fibonacciMemo =
+              <span class="function">memoizar</span>(<span class="keyword"
+                >function</span
+              >
+              <span class="function">fib</span>(n) {
+              <span class="keyword">if</span> (n <
+              <span class="number">2</span>)
+              <span class="keyword">return</span> n;
+              <span class="keyword">return</span>
+              <span class="function">fib</span>(n -
+              <span class="number">1</span>) +
+              <span class="function">fib</span>(n -
+              <span class="number">2</span>); });
+            </div>
+          </div>
+
+          <!-- Conceito 4 -->
+          <div class="conceito">
+            <h3>📖 Generator Functions (function*)</h3>
+            <p>
+              Generators são funções que podem ser pausadas e retomadas usando
+              <code>yield</code>. Elas retornam um objeto iterator. Úteis para
+              sequências infinitas, lazy evaluation e processamento sob demanda.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function*</span>
+              <span class="function">gerarId</span>() {
+              <span class="variable">let</span> id =
+              <span class="number">1</span>;
+              <span class="keyword">while</span> (<span class="literal"
+                >true</span
+              >) { <span class="keyword">yield</span> id++; } }
+
+              <span class="keyword">const</span> ids =
+              <span class="function">gerarId</span>();
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(ids.<span class="function">next</span>().value);
+              <span class="comment">// 1</span>
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(ids.<span class="function">next</span>().value);
+              <span class="comment">// 2</span>
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(ids.<span class="function">next</span>().value);
+              <span class="comment">// 3</span>
+            </div>
+          </div>
+
+          <!-- Conceito 5 -->
+          <div class="conceito">
+            <h3>📖 Composição de Funções</h3>
+            <p>
+              Combinar funções simples para criar operações mais complexas. A
+              saída de uma função vira a entrada da próxima. É um pilar da
+              programação funcional.
+            </p>
+            <div class="codigo">
+              <span class="keyword">const</span>
+              <span class="function">compor</span> = (...fns) => (valor) =>
+              fns.<span class="function">reduceRight</span>((acc, fn) =>
+              <span class="function">fn</span>(acc), valor);
+
+              <span class="keyword">const</span> gritar = str => str.<span
+                class="function"
+                >toUpperCase</span
+              >() + <span class="string">"!"</span>;
+              <span class="keyword">const</span> enfatizar = str =>
+              <span class="string">"*** "</span> + str +
+              <span class="string">" ***"</span>;
+
+              <span class="keyword">const</span> decorar =
+              <span class="function">compor</span>(enfatizar, gritar);
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">decorar</span>(<span class="string"
+                >"olá"</span
+              >));
+              <span class="comment">// "*** OLÁ! ***"</span>
+            </div>
+          </div>
+
+          <!-- Conceito 6 -->
+          <div class="conceito">
+            <h3>📖 Funções como Objetos: Propriedades e Métodos</h3>
+            <p>
+              Em JavaScript, funções são objetos de primeira classe. Isso
+              significa que podem ter propriedades e métodos adicionados a elas.
+            </p>
+            <div class="codigo">
+              <span class="keyword">function</span>
+              <span class="function">saudacao</span>(nome) {
+              <span class="keyword">return</span>
+              <span class="string"
+                >`<span class="variable">${saudacao.prefixo}</span>
+                <span class="variable">${nome}</span>!`</span
+              >; }
+
+              <span class="comment">// Adicionando propriedade à função</span>
+              saudacao.prefixo = <span class="string">"Olá"</span>;
+              saudacao.<span class="function">definirPrefixo</span> =
+              <span class="keyword">function</span>(novoPrefixo) {
+              <span class="keyword">this</span>.prefixo = novoPrefixo; };
+
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">saudacao</span>(<span class="string"
+                >"Maria"</span
+              >)); <span class="comment">// Olá, Maria!</span> saudacao.<span
+                class="function"
+                >definirPrefixo</span
+              >(<span class="string">"Oi"</span>);
+              <span class="variable">console</span>.<span class="function"
+                >log</span
+              >(<span class="function">saudacao</span>(<span class="string"
+                >"João"</span
+              >)); <span class="comment">// Oi, João!</span>
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- EXERCÍCIOS AVANÇADOS -->
+          <h3 style="color: #ff1744; margin-bottom: 16px">
+            🧪 Exercícios Avançados
+          </h3>
+
+          <!-- Exercício 13 -->
+          <div class="exercicio">
+            <h4>Exercício 13: Currying - Validador de Campos</h4>
+            <p class="desc">
+              Crie uma função curried
+              <code>validar(tamanhoMinimo)(campo)(valor)</code> que retorna
+              <code>true</code> se o valor tiver pelo menos
+              <code>tamanhoMinimo</code> caracteres, ou <code>false</code> caso
+              contrário.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol13')">
+              👁️ Ver solução
+            </button>
+            <div id="sol13" class="solucao">
+              <div class="codigo">
+                <span class="keyword">const</span>
+                <span class="function">validar</span> = (tamanhoMinimo) =>
+                (campo) => (valor) => valor.<span class="function"
+                  >toString</span
+                >().length >= tamanhoMinimo ?
+                <span class="string"
+                  >`✅ <span class="variable">${campo}</span> válido`</span
+                >
+                :
+                <span class="string"
+                  >`❌ <span class="variable">${campo}</span> deve ter no mínimo
+                  <span class="variable">${tamanhoMinimo}</span>
+                  caracteres`</span
+                >;
+
+                <span class="keyword">const</span> validarSenha =
+                <span class="function">validar</span>(<span class="number"
+                  >8</span
+                >)(<span class="string">"Senha"</span>);
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">validarSenha</span>(<span
+                  class="string"
+                  >"12345"</span
+                >)); <span class="comment">// ❌ ...</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">validarSenha</span>(<span
+                  class="string"
+                  >"12345678"</span
+                >)); <span class="comment">// ✅ ...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 14 -->
+          <div class="exercicio">
+            <h4>Exercício 14: Async/Await - Busca Simulada</h4>
+            <p class="desc">
+              Crie uma função assíncrona <code>buscarUsuario(id)</code> que
+              simula uma busca em API. Use <code>setTimeout</code> dentro de uma
+              Promise para simular atraso de 1 segundo. Retorne um objeto com
+              <code>{ id, nome: "Usuário " + id }</code>.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol14')">
+              👁️ Ver solução
+            </button>
+            <div id="sol14" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">simularAtraso</span>(ms) {
+                <span class="keyword">return</span>
+                <span class="keyword">new</span>
+                <span class="function">Promise</span>(resolve =>
+                <span class="function">setTimeout</span>(resolve, ms)); }
+
+                <span class="keyword">async function</span>
+                <span class="function">buscarUsuario</span>(id) {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`🔍 Buscando usuário
+                  <span class="variable">${id}</span>...`</span
+                >); <span class="keyword">await</span>
+                <span class="function">simularAtraso</span>(<span class="number"
+                  >1000</span
+                >); <span class="keyword">return</span> { id, nome:
+                <span class="string"
+                  >`Usuário <span class="variable">${id}</span>`</span
+                >
+                }; }
+
+                <span class="function">buscarUsuario</span>(<span class="number"
+                  >42</span
+                >).<span class="function">then</span>(usuario => {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string">"✅ Usuario encontrado:"</span>,
+                usuario); });
+                <span class="comment">// 🔍 Buscando usuário 42...</span>
+                <span class="comment"
+                  >// (após 1s) ✅ Usuario encontrado: { id: 42, nome: "Usuário
+                  42" }</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 15 -->
+          <div class="exercicio">
+            <h4>Exercício 15: Memoization - Fatorial Otimizado</h4>
+            <p class="desc">
+              Crie uma função <code>criarFatorialMemo()</code> que retorna uma
+              função para calcular fatorial usando memoization. A função interna
+              deve armazenar resultados em cache para não recalcular valores já
+              vistos.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol15')">
+              👁️ Ver solução
+            </button>
+            <div id="sol15" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">criarFatorialMemo</span>() {
+                <span class="keyword">const</span> cache = {
+                <span class="number">0</span>: <span class="number">1</span>,
+                <span class="number">1</span>: <span class="number">1</span> };
+
+                <span class="keyword">return</span>
+                <span class="keyword">function</span>
+                <span class="function">fatorial</span>(n) {
+                <span class="keyword">if</span> (cache[n] !==
+                <span class="literal">undefined</span>) {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`⚡ Cache hit: <span class="variable">${n}</span>`</span
+                >); <span class="keyword">return</span> cache[n]; }
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`🧮 Calculando: <span class="variable">${n}</span>`</span
+                >); cache[n] = n * <span class="function">fatorial</span>(n -
+                <span class="number">1</span>);
+                <span class="keyword">return</span> cache[n]; }; }
+
+                <span class="keyword">const</span> fatorial =
+                <span class="function">criarFatorialMemo</span>();
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">fatorial</span>(<span class="number"
+                  >5</span
+                >)); <span class="comment">// Calcula e armazena</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">fatorial</span>(<span class="number"
+                  >5</span
+                >)); <span class="comment">// Usa cache</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">fatorial</span>(<span class="number"
+                  >6</span
+                >)); <span class="comment">// Só calcula o 6</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 16 -->
+          <div class="exercicio">
+            <h4>Exercício 16: Generator - Sequência Personalizada</h4>
+            <p class="desc">
+              Crie uma generator function
+              <code>sequencia(inicio, passo)</code> que gera uma sequência
+              infinita começando em <code>inicio</code> e incrementando por
+              <code>passo</code> a cada chamada de <code>next()</code>.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol16')">
+              👁️ Ver solução
+            </button>
+            <div id="sol16" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function*</span>
+                <span class="function">sequencia</span>(inicio, passo) {
+                <span class="variable">let</span> valor = inicio;
+                <span class="keyword">while</span> (<span class="literal"
+                  >true</span
+                >) { <span class="keyword">yield</span> valor; valor += passo; }
+                }
+
+                <span class="keyword">const</span> nums =
+                <span class="function">sequencia</span>(<span class="number"
+                  >0</span
+                >, <span class="number">5</span>);
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(nums.<span class="function">next</span>().value);
+                <span class="comment">// 0</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(nums.<span class="function">next</span>().value);
+                <span class="comment">// 5</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(nums.<span class="function">next</span>().value);
+                <span class="comment">// 10</span>
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(nums.<span class="function">next</span>().value);
+                <span class="comment">// 15</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 17 -->
+          <div class="exercicio">
+            <h4>Exercício 17: Composição - Pipeline de String</h4>
+            <p class="desc">
+              Crie uma função <code>compor(...funcoes)</code> que recebe
+              múltiplas funções e retorna uma nova função que aplica todas em
+              sequência (da direita para a esquerda). Depois use-a para criar um
+              pipeline que: (1) remove espaços extras, (2) coloca em maiúsculo,
+              (3) adiciona "!" no final.
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol17')">
+              👁️ Ver solução
+            </button>
+            <div id="sol17" class="solucao">
+              <div class="codigo">
+                <span class="keyword">const</span>
+                <span class="function">compor</span> = (...fns) => (valor) =>
+                fns.<span class="function">reduceRight</span>((acc, fn) =>
+                <span class="function">fn</span>(acc), valor);
+
+                <span class="keyword">const</span> removerEspacosExtras = str =>
+                str.<span class="function">replace</span>(/<span class="regex"
+                  >\s+</span
+                >/g, <span class="string">" "</span>).<span class="function"
+                  >trim</span
+                >(); <span class="keyword">const</span> maiusculo = str =>
+                str.<span class="function">toUpperCase</span>();
+                <span class="keyword">const</span> adicionarExclamacao = str =>
+                str + <span class="string">"!"</span>;
+
+                <span class="keyword">const</span> formatarMensagem =
+                <span class="function">compor</span>(adicionarExclamacao,
+                maiusculo, removerEspacosExtras);
+
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="function">formatarMensagem</span>(<span
+                  class="string"
+                  >" olá mundo "</span
+                >));
+                <span class="comment">// "OLÁ MUNDO!"</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 18 -->
+          <div class="exercicio">
+            <h4>Exercício 18: Throttle (Controle de Frequência)</h4>
+            <p class="desc">
+              Crie uma função <code>throttle(fn, ms)</code> que retorna uma
+              versão de <code>fn</code> que só pode ser chamada no máximo uma
+              vez a cada <code>ms</code> milissegundos. Se chamada novamente
+              dentro do período, a chamada é ignorada.
+            </p>
+            <div class="dica">
+              💡 Dica: Use uma flag <code>emExecucao</code> para controlar.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol18')">
+              👁️ Ver solução
+            </button>
+            <div id="sol18" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">throttle</span>(fn, ms) {
+                <span class="variable">let</span> emExecucao =
+                <span class="literal">false</span>;
+
+                <span class="keyword">return</span>
+                <span class="keyword">function</span>(...args) {
+                <span class="keyword">if</span> (emExecucao) {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string">"⏳ Ignorado (throttle)"</span>);
+                <span class="keyword">return</span>; } emExecucao =
+                <span class="literal">true</span>;
+                <span class="function">fn</span>(...args);
+
+                <span class="function">setTimeout</span>(() => { emExecucao =
+                <span class="literal">false</span>; }, ms); }; }
+
+                <span class="keyword">const</span> logar =
+                <span class="function">throttle</span>(() => {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string">"🚀 Executado!"</span>); },
+                <span class="number">2000</span>);
+
+                <span class="function">logar</span>();
+                <span class="comment">// 🚀 Executado!</span>
+                <span class="function">logar</span>();
+                <span class="comment">// ⏳ Ignorado (throttle)</span>
+                <span class="comment">// Após 2s, pode executar novamente</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 19 -->
+          <div class="exercicio">
+            <h4>Exercício 19: Debounce (Anti-Spam)</h4>
+            <p class="desc">
+              Crie uma função <code>debounce(fn, ms)</code> que retorna uma
+              versão de <code>fn</code> que só executa depois de
+              <code>ms</code> milissegundos sem ser chamada. Se chamada
+              novamente antes disso, o timer reinicia (útil para autocomplete em
+              campos de busca).
+            </p>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol19')">
+              👁️ Ver solução
+            </button>
+            <div id="sol19" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">debounce</span>(fn, ms) {
+                <span class="variable">let</span> timer;
+
+                <span class="keyword">return</span>
+                <span class="keyword">function</span>(...args) {
+                <span class="function">clearTimeout</span>(timer); timer =
+                <span class="function">setTimeout</span>(() => {
+                <span class="function">fn</span>(...args); }, ms); }; }
+
+                <span class="keyword">const</span> buscar =
+                <span class="function">debounce</span>((termo) => {
+                <span class="variable">console</span>.<span class="function"
+                  >log</span
+                >(<span class="string"
+                  >`🔎 Buscando por: "<span class="variable">${termo}</span
+                  >"`</span
+                >); }, <span class="number">500</span>);
+
+                <span class="function">buscar</span>(<span class="string"
+                  >"ja"</span
+                >); <span class="function">buscar</span>(<span class="string"
+                  >"jav"</span
+                >); <span class="function">buscar</span>(<span class="string"
+                  >"java"</span
+                >);
+                <span class="comment"
+                  >// 🔎 Buscando por: "java" (só executa uma vez, 500ms após a
+                  última chamada)</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercício 20 -->
+          <div class="exercicio">
+            <h4>Exercício 20: Async Generator - Páginas Simuladas</h4>
+            <p class="desc">
+              Crie uma async generator function
+              <code>paginar(dados, tamanhoPagina)</code>
+              que recebe um array de dados e um tamanho de página, e vai cedendo
+              (yield) pedaços do array como promises simulando páginas de API.
+            </p>
+            <div class="dica">
+              💡 Dica: Use <code>async function*</code> e <code>await</code> com
+              <code>setTimeout</code> para simular latência.
+            </div>
+            <button class="btn-mostrar" onclick="toggleSolucao('sol20')">
+              👁️ Ver solução
+            </button>
+            <div id="sol20" class="solucao">
+              <div class="codigo">
+                <span class="keyword">function</span>
+                <span class="function">esperar</span>(ms) {
+                <span class="keyword">return</span>
+                <span class="keyword">new</span>
+                <span class="function">Promise</span>(resolve =>
+                <span class="function">setTimeout</span>(resolve, ms)); }
+
+                <span class="keyword">async function*</span>
+                <span class="function">paginar</span>(dados, tamanhoPagina) {
+                <span class="keyword">for</span> (<span class="variable"
+                  >let</span
+                >
+                i = <span class="number">0</span>; i < dados.length; i +=
+                tamanhoPagina) { <span class="keyword">await</span>
+                <span class="function">esperar</span>(<span class="number"
+                  >500</span
+                >); <span class="comment">// Simula latência</span>
+                <span class="keyword">yield</span> dados.<span class="function"
+                  >slice</span
+                >(i, i + tamanhoPagina); } } (<span class="keyword">async</span>
+                () => { <span class="keyword">const</span> dados = [<span
+                  class="number"
+                  >1</span
+                >,<span class="number">2</span>,<span class="number">3</span
+                >,<span class="number">4</span>,<span class="number">5</span
+                >,<span class="number">6</span>,<span class="number">7</span
+                >,<span class="number">8</span>,<span class="number">9</span
+                >,<span class="number">10</span>];
+                <span class="keyword">const</span> gerador =
+                <span class="function">paginar</span>(dados,
+                <span class="number">3</span>);
+
+                <span class="keyword">for</span>
+                <span class="keyword">await</span> (<span class="keyword"
+                  >const</span
+                >
+                pagina of gerador) { <span class="variable">console</span>.<span
+                  class="function"
+                  >log</span
+                >(<span class="string">"📄 Página:"</span>, pagina); } })();
+                <span class="comment">// 📄 Página: [1, 2, 3]</span>
+                <span class="comment"
+                  >// (após 500ms) 📄 Página: [4, 5, 6]</span
+                >
+                <span class="comment"
+                  >// (após 500ms) 📄 Página: [7, 8, 9]</span
+                >
+                <span class="comment">// (após 500ms) 📄 Página: [10]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Toggle para abrir/fechar níveis
+      document.querySelectorAll(".nivel-header").forEach((header) => {
+        header.addEventListener("click", () => {
+          const body = header.nextElementSibling;
+          const seta = header.querySelector(".seta");
+
+          if (body.style.display === "none" || !body.style.display) {
+            body.style.display = "block";
+            seta.classList.add("aberta");
+          } else {
+            body.style.display = "none";
+            seta.classList.remove("aberta");
+          }
+        });
+
+        // Iniciar com níveis fechados
+        const body = header.nextElementSibling;
+        const seta = header.querySelector(".seta");
+        body.style.display = "none";
+        seta.classList.remove("aberta");
+      });
+
+      // Abrir o primeiro nível por padrão
+      const primeiroHeader = document.querySelector(".nivel-header");
+      if (primeiroHeader) {
+        const primeiroBody = primeiroHeader.nextElementSibling;
+        const primeiraSeta = primeiroHeader.querySelector(".seta");
+        primeiroBody.style.display = "block";
+        primeiraSeta.classList.add("aberta");
+      }
+
+      // Toggle para soluções
+      function toggleSolucao(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle("mostrar");
+        const btn = el.previousElementSibling;
+        btn.textContent = el.classList.contains("mostrar")
+          ? "🙈 Ocultar solução"
+          : "👁️ Ver solução";
+      }
+    </script>
+  </body>
+</html>
